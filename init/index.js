@@ -1,6 +1,7 @@
-const express = require("express");
-const path = require("path");
 const mongoose = require("mongoose");
+const initData = require("./data");
+const listing = require("../Models/listing");
+
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 
@@ -16,13 +17,10 @@ async function main() {
     await mongoose.connect(MONGO_URL);
 }
 
-const app = express();
-const port = 3000;
+const initDB = async () => {
+    await listing.deleteMany({});
+    await listing.insertMany(initData.data);
+    console.log("Data was Initialized");
+}
 
-app.get("/", (req,res)=>{
-    res.send("Working");
-})
-
-app.listen(port,()=>{
-    console.log(`Listening to Port:${port}`);
-})
+initDB();
