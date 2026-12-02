@@ -5,6 +5,7 @@ const Listing = require("./Models/listing.js");
 const { title } = require("process");
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 const methodOverRide = require("method-override");
+const ejs_mate = require("ejs-mate");
 
 main().
     then(()=>{
@@ -25,6 +26,8 @@ app.set("view engine", "ejs");
 app.set("views",path.join(__dirname,"views"));
 app.use(express.urlencoded({extended:true}));
 app.use(methodOverRide("_method"));
+app.use(express.static(path.join(__dirname,"/public")));
+app.engine("ejs",ejs_mate);
 
 app.get("/listings", async(req,res)=>{
     const allListings = await Listing.find({});
