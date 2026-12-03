@@ -48,8 +48,9 @@ app.get("/listing/:id",async (req,res)=>{
 });
 
 //Create Route
-app.post("/listings" , (req,res)=>{
+app.post("/listings" ,  (req,res)=>{
     const newListing = new Listing(req.body.listing);
+    
     newListing.save();
     res.redirect("/listings");
     

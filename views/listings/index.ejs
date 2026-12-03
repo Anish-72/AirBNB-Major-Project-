@@ -5,9 +5,32 @@
     <!-- <form method="GET" action="/listings/new">
         <button>Create New Listing</button>
     </form> -->
-    <ul>
+    <div class="row lg:row-cols-3 md:row-cols-3">
         <% for(let listing of allListings) {%>
-            <li><a href="/listing/<%= listing._id %>"><%= listing.title %></a></li>
+            <section class="card col" style="max-width: 20rem">
+                <a href="/listing/<%= listing._id %>" class="card-link">
+                    
+                    <img src="<%= listing.image.url %>" class="card-img-top" alt="Listing" style="height: 20rem">
+                    
+                    <div class="card-img-overlay"></div>
+
+                    <div class="card-body">
+                        <h4 class="card-title"><%=listing.title%></h4>
+                        <p class="card-text">
+                            <%= listing.description %>
+                            <br>
+                             <b>&#8377;<%= listing.price.toLocaleString("en-IN") %> / Night</b>
+                        </p>
+                    
+
+
+                         <!-- <a href="/listing/<%= listing._id %>" class="btn-solid theme-primary">See Details</a>  -->
+                    </div>
+                </a>
+            </section>
         <% } %>
-    </ul>
+</div>    
+       
+       
+    
 </body>

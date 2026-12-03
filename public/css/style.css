@@ -1,9 +1,36 @@
 *body{
     background-color: white;
+    font-family: "Roboto", sans-serif !important;
 }
 .navbar{
     height: 5rem;
     
+}
+.card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+.card-body{
+    padding-left: 0% !important;
+}
+.card-text {
+    font-weight: 400;
+}
+.card-link{
+    text-decoration: none !important;
+    color: black;
+}
+.card-img-overlay{
+    opacity: 0;
+}
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white !important;
 }
 .fa-compass{
     color: #fe424d;
